@@ -1,0 +1,72 @@
+html {
+    cursor: none !important; /* Hide default cursor on html element */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: black;
+    position: relative;
+    cursor: none !important; /* Hide default cursor */
+}
+
+* {
+    cursor: none !important; /* Hide cursor everywhere */
+}
+
+html *, body * {
+    cursor: none !important; /* Force hide cursor on all elements */
+}
+
+#cursorTracker {
+    cursor: none !important; /* Hide cursor on tracker */
+    pointer-events: auto !important; /* Allow cursor to "attach" to this element */
+    background: transparent;
+    opacity: 0;
+}
+
+canvas {
+    cursor: none !important; /* Force hide cursor on canvas */
+}
+
+header, main, footer {
+    position: relative;
+    z-index: 1; /* Content above canvas */
+    cursor: none !important; /* Hide cursor on content */
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section {
+    text-align: center;
+}
+
+.center-icon {
+    max-width: 200px;
+    height: auto;
+    transition: transform 0.5s ease;
+    cursor: none !important; /* Hide cursor */
+    opacity: 0; /* Hide HTML icon, show on canvas instead */
+    pointer-events: none; /* Disable pointer events on hidden icon */
+}
+
+/* Create invisible overlay for hover detection */
+main::before {
+    content: '';
+    position: absolute;
+    width: min(200px, 15vw);
+    height: min(200px, 15vw);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: none !important; /* Hide cursor */
+    z-index: 10;
+}
